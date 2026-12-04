@@ -2,27 +2,44 @@
 import '../styles/global.css';
 
 // ==========================================
-// ✏️ EDIT YOUR WEDDING DETAILS HERE
+// ✏️ EDIT WEDDING DETAILS HERE
 // ==========================================
 const WEDDING = {
   groom: 'Abhilash',
   bride: 'Garima',
-  tagline: 'Together with our families, we joyfully invite you to celebrate our wedding',
-  dateDisplay: '10th & 11th February 2027',
-  countdownISO: '2027-02-11T09:30:00+05:30',
-  venueName: '!! ShreeMan Yogi !! Farm house',
-  venueSubtext: 'Pune, Maharashtra',
-  venueWindow: 'Venue Access: 10th (12:00 PM) – 11th (3:00 PM)',
+  tagline: 'With the blessings of our elders, we joyfully invite you to celebrate the wedding of',
+  dateDisplay: '9th, 10th & 11th February 2027',
+  countdownISO: '2027-02-11T09:30:00+05:30', // Main wedding Muhurat
+  homeVenueName: 'Our Residence Terrace',
+  homeAddress: 'Pune, Maharashtra', // Add your home address/landmark if needed
+  farmhouseName: '!! ShreeMan Yogi !! Farm house',
+  farmhouseSubtext: 'Pune, Maharashtra',
+  farmhouseWindow: '10th Feb (12:00 PM) – 11th Feb (3:00 PM)',
   mapsUrl: 'https://maps.app.goo.gl/7CVvWoQKwBAVu318A',
-  rsvpPhone: '+91 98XXXXXXXX', // Replace with your phone/WhatsApp number
+  rsvpPhone: '+91 98XXXXXXXX', // Replace with your phone number
   whatsappNumber: '9198XXXXXXXX', // Digits only with country code, no '+'
 };
 
 const day1Events = [
   {
+    time: '04:00 PM – 08:30 PM',
+    title: 'Mehndi Ceremony',
+    spot: 'Our Residence Terrace',
+    desc: 'Intricate bridal & family henna, folk melodies, dholak, and candid memories under the evening sky.',
+  },
+  {
+    time: '08:30 PM onwards',
+    title: 'Family Dinner & Music',
+    spot: 'Our Residence Terrace',
+    desc: 'Warm home-style festive dinner with close family and friends.',
+  },
+];
+
+const day2Events = [
+  {
     time: '12:00 PM – 01:30 PM',
-    title: 'Guest Check-in & Welcome',
-    spot: 'Main Gate & Rooms',
+    title: 'Farmhouse Check-in & Welcome',
+    spot: '!! ShreeMan Yogi !! Farm house',
     desc: 'Warm welcome, room allocation, and refreshing drinks as everyone arrives.',
   },
   {
@@ -32,26 +49,20 @@ const day1Events = [
     desc: 'Invoking Lord Ganesha for an auspicious, obstacle-free celebration.',
   },
   {
-    time: '03:30 PM – 05:00 PM',
+    time: '03:30 PM – 05:30 PM',
     title: 'Haldi Ceremony',
     spot: 'Open Lawn',
     desc: 'Turmeric, marigold petals, music, and blessings. Dress code: Shades of Yellow.',
   },
   {
-    time: '05:30 PM – 08:00 PM',
-    title: 'Mehndi Ceremony',
-    spot: 'Shaded Lawn / Gazebo',
-    desc: 'Intricate henna art, folk melodies, high tea, and candid family photos.',
-  },
-  {
-    time: '08:00 PM – 10:30 PM',
+    time: '07:30 PM – 10:30 PM',
     title: 'Family Sangeet & Dinner',
     spot: 'Main Lawn & Dining Area',
-    desc: 'An evening of music, laughter, and a festive buffet dinner under the stars.',
+    desc: 'An evening of music, dance, laughter, and a festive buffet dinner under the stars.',
   },
 ];
 
-const day2Events = [
+const day3Events = [
   {
     time: '08:30 AM – 09:30 AM',
     title: 'Baraat Arrival & Dwar Puja',
@@ -99,7 +110,7 @@ const day2Events = [
     <title>{WEDDING.groom} & {WEDDING.bride} | Wedding Invitation</title>
     <meta
       name="description"
-      content={`You are cordially invited to the wedding celebrations of ${WEDDING.groom} & ${WEDDING.bride} on ${WEDDING.dateDisplay} at ${WEDDING.venueName}.`}
+      content={`You are cordially invited to the wedding celebrations of ${WEDDING.groom} & ${WEDDING.bride} on ${WEDDING.dateDisplay}.`}
     />
 
     <!-- WhatsApp / Social Preview Tags -->
@@ -107,7 +118,7 @@ const day2Events = [
     <meta property="og:title" content={`${WEDDING.groom} & ${WEDDING.bride} — Wedding Invitation`} />
     <meta
       property="og:description"
-      content={`Join us on ${WEDDING.dateDisplay} at ${WEDDING.venueName} for Haldi, Mehndi & Wedding celebrations.`}
+      content={`Join us on ${WEDDING.dateDisplay} for Mehndi, Haldi & Wedding celebrations.`}
     />
 
     <!-- Google Fonts -->
@@ -145,20 +156,22 @@ const day2Events = [
 
     <!-- HERO SECTION -->
     <header class="relative overflow-hidden px-4 pt-12 pb-16 sm:pt-20 sm:pb-24">
-      <!-- Subtle radial glow -->
       <div
         class="pointer-events-none absolute inset-0 opacity-40"
         style="background: radial-gradient(circle at 50% 20%, #f3dfb8 0%, transparent 65%);"
       ></div>
 
       <div class="relative mx-auto max-w-2xl rounded-3xl border border-[#d4a351]/50 bg-[#fffdf9]/90 p-8 text-center shadow-[0_12px_40px_rgba(107,29,47,0.08)] sm:p-14">
-        <!-- Corner Ornaments -->
         <div class="mx-auto mb-4 text-xs font-semibold tracking-[0.3em] text-[#9a6b26] uppercase">
           ॥ श्री गणेशाय नमः ॥
         </div>
 
-        <p class="mb-6 text-sm tracking-widest text-[#7a4b52] uppercase">
+        <p class="mb-4 text-sm tracking-widest text-[#7a4b52] uppercase">
           Shubh Vivah Invitation
+        </p>
+
+        <p class="mx-auto mb-5 max-w-md text-sm leading-relaxed text-[#5c373d] sm:text-base">
+          {WEDDING.tagline}
         </p>
 
         <h1 class="font-serif-display text-5xl font-semibold tracking-tight text-[#6b1d2f] sm:text-7xl">
@@ -167,23 +180,18 @@ const day2Events = [
           {WEDDING.bride}
         </h1>
 
-        <!-- Ornamental Divider -->
         <div class="my-6 flex items-center justify-center gap-3">
           <span class="h-px w-16 bg-gradient-to-r from-transparent to-[#d4a351]"></span>
           <span class="text-lg text-[#b88635]">❖</span>
           <span class="h-px w-16 bg-gradient-to-l from-transparent to-[#d4a351]"></span>
         </div>
 
-        <p class="mx-auto max-w-md text-base leading-relaxed text-[#5c373d] sm:text-lg">
-          {WEDDING.tagline}
-        </p>
-
-        <div class="mt-8 inline-block rounded-2xl border border-[#d4a351]/40 bg-[#fbf5e9] px-6 py-4">
+        <div class="mt-4 inline-block rounded-2xl border border-[#d4a351]/40 bg-[#fbf5e9] px-6 py-4">
           <p class="font-serif-display text-2xl font-bold text-[#6b1d2f] sm:text-3xl">
             {WEDDING.dateDisplay}
           </p>
           <p class="mt-1 text-sm font-medium text-[#8a5d22]">
-            {WEDDING.venueName}
+            {WEDDING.farmhouseName}
           </p>
         </div>
 
@@ -231,35 +239,62 @@ const day2Events = [
     <section id="schedule" class="mx-auto max-w-3xl px-4 py-12 sm:py-16">
       <div class="reveal text-center">
         <p class="text-xs font-semibold tracking-[0.25em] text-[#9a6b26] uppercase">
-          Two Days of Celebration
+          Three Days of Celebration
         </p>
         <h2 class="font-serif-display mt-2 text-4xl font-semibold text-[#6b1d2f] sm:text-5xl">
           Wedding Itinerary
         </h2>
       </div>
 
-      <!-- Day Switcher Tabs -->
-      <div class="mt-8 flex justify-center gap-3">
+      <!-- 3-Day Switcher Tabs -->
+      <div class="mt-8 flex flex-wrap justify-center gap-2.5 sm:gap-3">
         <button
           type="button"
           id="btn-day1"
-          class="day-tab rounded-full bg-[#6b1d2f] px-6 py-2.5 text-sm font-semibold text-[#fbf7f0] shadow transition"
+          class="rounded-full bg-[#6b1d2f] px-5 py-2.5 text-sm font-semibold text-[#fbf7f0] shadow transition"
         >
-          Day 1 · 10th (Haldi &amp; Mehndi)
+          9th Feb · Mehndi (Terrace)
         </button>
         <button
           type="button"
           id="btn-day2"
-          class="day-tab rounded-full border border-[#d4a351] bg-white px-6 py-2.5 text-sm font-semibold text-[#6b1d2f] transition hover:bg-[#fbf5e9]"
+          class="rounded-full border border-[#d4a351] bg-white px-5 py-2.5 text-sm font-semibold text-[#6b1d2f] transition hover:bg-[#fbf5e9]"
         >
-          Day 2 · 11th (Main Wedding)
+          10th Feb · Haldi &amp; Sangeet
+        </button>
+        <button
+          type="button"
+          id="btn-day3"
+          class="rounded-full border border-[#d4a351] bg-white px-5 py-2.5 text-sm font-semibold text-[#6b1d2f] transition hover:bg-[#fbf5e9]"
+        >
+          11th Feb · Main Wedding
         </button>
       </div>
 
-      <!-- Day 1 Panel -->
+      <!-- Day 1 Panel (9th Feb - Terrace) -->
       <div id="panel-day1" class="mt-8 space-y-4">
         {day1Events.map((ev) => (
           <article class="reveal rounded-2xl border border-[#d4a351]/35 bg-white p-5 shadow-sm transition hover:shadow-md sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-full bg-[#e8f5ec] px-3 py-1 text-xs font-semibold text-[#24633a]">
+                {ev.time}
+              </span>
+              <span class="text-xs font-medium text-[#7a4b52]">📍 {ev.spot}</span>
+            </div>
+            <h3 class="font-serif-display mt-3 text-2xl font-bold text-[#6b1d2f]">
+              {ev.title}
+            </h3>
+            <p class="mt-1 text-sm leading-relaxed text-[#5c373d]">
+              {ev.desc}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <!-- Day 2 Panel (10th Feb - Farmhouse) -->
+      <div id="panel-day2" class="mt-8 hidden space-y-4">
+        {day2Events.map((ev) => (
+          <article class="rounded-2xl border border-[#d4a351]/35 bg-white p-5 shadow-sm transition hover:shadow-md sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="rounded-full bg-[#fbf2df] px-3 py-1 text-xs font-semibold text-[#8a5d22]">
                 {ev.time}
@@ -276,9 +311,9 @@ const day2Events = [
         ))}
       </div>
 
-      <!-- Day 2 Panel -->
-      <div id="panel-day2" class="mt-8 hidden space-y-4">
-        {day2Events.map((ev) => (
+      <!-- Day 3 Panel (11th Feb - Main Wedding) -->
+      <div id="panel-day3" class="mt-8 hidden space-y-4">
+        {day3Events.map((ev) => (
           <article class="rounded-2xl border border-[#d4a351]/35 bg-white p-5 shadow-sm transition hover:shadow-md sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span class="rounded-full bg-[#fceef1] px-3 py-1 text-xs font-semibold text-[#6b1d2f]">
@@ -297,18 +332,36 @@ const day2Events = [
       </div>
     </section>
 
-    <!-- VENUE & RSVP SECTION -->
+    <!-- VENUES & RSVP SECTION -->
     <section id="venue" class="mx-auto max-w-3xl px-4 py-12 sm:py-16">
       <div class="reveal rounded-3xl border border-[#d4a351]/50 bg-gradient-to-b from-[#6b1d2f] to-[#4e1321] p-8 text-center text-[#fbf7f0] shadow-xl sm:p-12">
         <p class="text-xs font-semibold tracking-[0.25em] text-[#e6c17a] uppercase">
-          The Venue
+          Venues
         </p>
-        <h2 class="font-serif-display mt-2 text-3xl font-semibold sm:text-4xl">
-          {WEDDING.venueName}
-        </h2>
-        <p class="mt-2 text-sm text-[#f3dfb8]">
-          {WEDDING.venueSubtext} · {WEDDING.venueWindow}
-        </p>
+
+        <div class="mt-5 grid gap-4 text-left sm:grid-cols-2">
+          <div class="rounded-2xl border border-[#e6c17a]/30 bg-white/5 p-5">
+            <p class="text-xs font-semibold tracking-wider text-[#e6c17a] uppercase">
+              9th Feb · Mehndi
+            </p>
+            <h3 class="font-serif-display mt-1 text-2xl font-semibold">
+              {WEDDING.homeVenueName}
+            </h3>
+            <p class="mt-1 text-xs text-[#f3dfb8]/90">{WEDDING.homeAddress}</p>
+          </div>
+
+          <div class="rounded-2xl border border-[#e6c17a]/30 bg-white/5 p-5">
+            <p class="text-xs font-semibold tracking-wider text-[#e6c17a] uppercase">
+              10th &amp; 11th Feb · Haldi &amp; Wedding
+            </p>
+            <h3 class="font-serif-display mt-1 text-2xl font-semibold">
+              {WEDDING.farmhouseName}
+            </h3>
+            <p class="mt-1 text-xs text-[#f3dfb8]/90">
+              {WEDDING.farmhouseSubtext} · {WEDDING.farmhouseWindow}
+            </p>
+          </div>
+        </div>
 
         <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
           <a
@@ -317,7 +370,7 @@ const day2Events = [
             rel="noopener noreferrer"
             class="rounded-full bg-[#d4a351] px-7 py-3 text-sm font-semibold text-[#3a1f24] shadow transition hover:bg-[#e2b668]"
           >
-            Open in Google Maps
+            📍 Open Farmhouse in Google Maps
           </a>
           <a
             href={`https://wa.me/${WEDDING.whatsappNumber}?text=${encodeURIComponent(`Hi! Confirming my RSVP for ${WEDDING.groom} & ${WEDDING.bride}'s wedding.`)}`}
@@ -345,7 +398,7 @@ const day2Events = [
       </p>
     </footer>
 
-    <!-- Client Script: Countdown, Day Switcher & Scroll Reveal -->
+    <!-- Client Script: Countdown, 3-Day Switcher & Scroll Reveal -->
     <script>
       // 1. Live Countdown
       const countdownEl = document.getElementById('countdown');
@@ -377,35 +430,31 @@ const day2Events = [
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      // 2. Day 1 / Day 2 Tabs
-      const btn1 = document.getElementById('btn-day1');
-      const btn2 = document.getElementById('btn-day2');
-      const panel1 = document.getElementById('panel-day1');
-      const panel2 = document.getElementById('panel-day2');
+      // 2. 3-Day Tabs
+      const tabs = [
+        { btn: document.getElementById('btn-day1'), panel: document.getElementById('panel-day1') },
+        { btn: document.getElementById('btn-day2'), panel: document.getElementById('panel-day2') },
+        { btn: document.getElementById('btn-day3'), panel: document.getElementById('panel-day3') },
+      ];
 
       const activeClasses = ['bg-[#6b1d2f]', 'text-[#fbf7f0]', 'shadow'];
       const inactiveClasses = ['border', 'border-[#d4a351]', 'bg-white', 'text-[#6b1d2f]'];
 
-      function showDay(day: 1 | 2) {
-        if (day === 1) {
-          panel1?.classList.remove('hidden');
-          panel2?.classList.add('hidden');
-          btn1?.classList.add(...activeClasses);
-          btn1?.classList.remove(...inactiveClasses);
-          btn2?.classList.add(...inactiveClasses);
-          btn2?.classList.remove(...activeClasses);
-        } else {
-          panel2?.classList.remove('hidden');
-          panel1?.classList.add('hidden');
-          btn2?.classList.add(...activeClasses);
-          btn2?.classList.remove(...inactiveClasses);
-          btn1?.classList.add(...inactiveClasses);
-          btn1?.classList.remove(...activeClasses);
-        }
+      function showDay(index: number) {
+        tabs.forEach((tab, i) => {
+          if (i === index) {
+            tab.panel?.classList.remove('hidden');
+            tab.btn?.classList.add(...activeClasses);
+            tab.btn?.classList.remove(...inactiveClasses);
+          } else {
+            tab.panel?.classList.add('hidden');
+            tab.btn?.classList.add(...inactiveClasses);
+            tab.btn?.classList.remove(...activeClasses);
+          }
+        });
       }
 
-      btn1?.addEventListener('click', () => showDay(1));
-      btn2?.addEventListener('click', () => showDay(2));
+      tabs.forEach((tab, i) => tab.btn?.addEventListener('click', () => showDay(i)));
 
       // 3. Smooth Scroll Reveal
       const observer = new IntersectionObserver(
