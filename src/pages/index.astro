@@ -14,10 +14,11 @@ const WEDDING = {
   countdownISO: '2027-02-11T09:29:00+05:30', // Jaimal (Varmala) Muhurat per Mangal Patrika
   homeVenueName: "Bride's Residence (Home)",
   homeAddress: 'Bride side home, Pune, Maharashtra', // Add your full address/landmark if needed
-  farmhouseName: '!! ShreeMan Yogi !! Farm house',
+  farmhouseName: 'Swarajya Farm House',
   farmhouseSubtext: 'Pune, Maharashtra',
   farmhouseWindow: '10th Feb (12:00 PM) – 11th Feb (3:00 PM)',
-  mapsUrl: 'https://maps.app.goo.gl/7CVvWoQKwBAVu318A',
+  mapsUrl: 'https://www.google.com/maps/place/Swarajya+Farm+House/@18.4021484,73.7559593,14.01z/data=!4m14!1m7!3m6!1s0x3bc2943e4ffd08e1:0xc7bf3acce8165297!2sSwarajya+Farm+House!8m2!3d18.3868693!4d73.7682159!16s%2Fg%2F11gf5_2kql!3m5!1s0x3bc2943e4ffd08e1:0xc7bf3acce8165297!8m2!3d18.3868693!4d73.7682159!16s%2Fg%2F11gf5_2kql',
+  mapsEmbedUrl: 'https://www.google.com/maps?q=18.3868693,73.7682159&z=15&output=embed',
   rsvpPhone: '+91 98XXXXXXXX', // Replace with your phone number
   whatsappNumber: '9198XXXXXXXX', // Digits only with country code, no '+'
 };
@@ -41,7 +42,7 @@ const day2Events = [
   {
     time: '12:00 PM – 01:30 PM',
     title: 'Farmhouse Check-in & Welcome',
-    spot: '!! ShreeMan Yogi !! Farm house',
+    spot: 'Swarajya Farm House',
     desc: 'Warm welcome, room allocation, and refreshing drinks as everyone arrives.',
   },
   {
@@ -380,6 +381,31 @@ const day3Events = [
           </div>
         </div>
 
+        <!-- How to Get There + Map Embed -->
+        <div class="mt-6 rounded-2xl border border-[#e6c17a]/30 bg-white/5 p-5 text-left">
+          <p class="text-xs font-semibold tracking-wider text-[#e6c17a] uppercase">
+            How to Get There
+          </p>
+          <p class="mt-1.5 text-sm leading-relaxed text-[#f3dfb8]/95">
+            Swarajya Farm House is located near Khadakwasla / Sinhagad Road on the southwest outskirts of Pune. Search <strong>"Swarajya Farm House, Pune"</strong> on Google Maps or tap the button below for turn-by-turn GPS directions.
+          </p>
+          <ul class="mt-3 space-y-1.5 text-xs text-[#f3dfb8]/90 sm:text-sm">
+            <li>• <strong>From Pune City / Deccan:</strong> Head along Sinhagad Road towards Khadakwasla Dam (~40–50 mins by car/cab).</li>
+            <li>• <strong>From Pune Railway Station:</strong> ~55–65 mins via cab/Uber/Ola.</li>
+            <li>• <strong>From Pune Airport (Lohegaon):</strong> ~1 hr 15 mins–1 hr 30 mins by cab depending on traffic.</li>
+          </ul>
+          <div class="mt-4 overflow-hidden rounded-xl border border-[#e6c17a]/35">
+            <iframe
+              src={WEDDING.mapsEmbedUrl}
+              title="Swarajya Farm House Location Map"
+              class="h-60 w-full border-0 sm:h-72"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
         <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
           <a
             href={WEDDING.mapsUrl}
@@ -387,7 +413,7 @@ const day3Events = [
             rel="noopener noreferrer"
             class="rounded-full bg-[#d4a351] px-7 py-3 text-sm font-semibold text-[#3a1f24] shadow transition hover:bg-[#e2b668]"
           >
-            📍 Open Farmhouse in Google Maps
+            📍 Open Swarajya Farm House in Google Maps
           </a>
           <a
             href={`https://wa.me/${WEDDING.whatsappNumber}?text=${encodeURIComponent(`Hi! Confirming my RSVP for ${WEDDING.groom} & ${WEDDING.bride}'s wedding.`)}`}

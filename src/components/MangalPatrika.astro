@@ -21,7 +21,10 @@ import kalashBottomImg from '../assets/patrika/kalash-bottom.png';
     <!-- ===================================== -->
     <!-- REPRODUCED MANGAL PATRIKA CARD        -->
     <!-- ===================================== -->
-    <div class="patrika-shell relative mx-auto overflow-hidden rounded-[8px] p-[7px] shadow-[0_24px_65px_rgba(92,16,24,0.28),0_6px_18px_rgba(148,96,12,0.2)] sm:p-[11px]">
+    <div
+      id="mangal-patrika-card"
+      class="patrika-shell relative mx-auto overflow-hidden rounded-[8px] p-[7px] shadow-[0_24px_65px_rgba(92,16,24,0.28),0_6px_18px_rgba(148,96,12,0.2)] sm:p-[11px]"
+    >
       <!-- Subtle handmade parchment grain & soft corner vignette -->
       <div class="patrika-grain pointer-events-none absolute inset-0" aria-hidden="true"></div>
       <div class="patrika-vignette pointer-events-none absolute inset-0" aria-hidden="true"></div>
@@ -209,7 +212,7 @@ import kalashBottomImg from '../assets/patrika/kalash-bottom.png';
             <!-- 4. PANCHANG DETAILS -->
             <div class="font-deva-body relative mx-auto mt-5 max-w-[680px] space-y-1.5 text-[clamp(0.84rem,2.3vw,1.18rem)] font-bold leading-[1.66] text-[#660a0c]">
               <p>श्री संवत् 2083, माघ शुक्ल पक्ष, पंचमी तिथि (वसंत पंचमी), गुरुवार।</p>
-              <p>रेवती नक्षत्र, जयमाल का समय प्रातः 9:29 A.M. से उत्तम है।</p>
+              <p>रेवती नक्षत्र, जयमाल का समय प्रातः 9:29 A.M. उत्तम है।</p>
               <p>मीन राशि का चंद्रमा है। सम्पूर्ण दिन सर्वार्थसिद्धि योग है।</p>
             </div>
 
@@ -227,9 +230,12 @@ import kalashBottomImg from '../assets/patrika/kalash-bottom.png';
 
             <!-- 5. KASHI PANCHANG TIMING BLOCK -->
             <div class="font-deva-body relative mx-auto max-w-[690px] space-y-1.5 text-[clamp(0.82rem,2.2vw,1.13rem)] font-bold leading-[1.66] text-[#660a0c]">
-              <p>काशी पंचांग के अनुसार विवाह की पूर्णता दिन में 2:52 P.M. (36 पल के पश्चात्) होगी।</p>
               <p>
-                अतः विवाह कार्यक्रम अपराह्न 03:00 P.M. तक संपन्न होगा<br class="hidden sm:inline" />
+                विवाह की पूर्णता दिन में 2:52 P.M. काशी पंचांग अनुसार<br class="hidden sm:inline" />
+                (जिसमें 36 पल पश्चात पूर्ण हो जाएगा)।
+              </p>
+              <p>
+                अतः विवाह कार्यक्रम अपराह्न 03:00 P.M. तक संपन्न होगा।<br class="hidden sm:inline" />
                 तथा विदाई सूर्यास्त से पूर्व (5:44 P.M.) तक होगी।
               </p>
             </div>
@@ -313,15 +319,14 @@ import kalashBottomImg from '../assets/patrika/kalash-bottom.png';
                   <span class="h-[1.25px] flex-1 bg-gradient-to-l from-transparent to-[#7f0f11]"></span>
                 </div>
 
-                <div class="font-deva-body mt-1 space-y-0.5 text-[clamp(0.88rem,2vw,1.1rem)] font-bold leading-[1.52] text-[#660a0c]">
-                  <p>श्री रविंद्र गोविंद पाटील</p>
-                  <p class="text-[0.9em] text-[#8b1414]">एवं</p>
-                  <p>श्रीमती रेखा रविंद्र पाटील</p>
+                <div class="font-deva-body mt-1 space-y-0.5 text-[clamp(0.86rem,1.9vw,1.06rem)] font-bold leading-[1.5] text-[#660a0c]">
+                  <p>श्रीमती एवं श्री रविंद्र गोविंद पाटील</p>
+                  <p class="text-[0.86em] font-semibold text-[#780e10]">(श्री रविंद्र गोविंद पाटील एवं श्रीमती रेखा रविंद्र पाटील)</p>
                 </div>
               </div>
             </div>
 
-            <!-- 8. KA SHUBH VIVAH -->
+            <!-- 8. SHUBH VIVAH -->
             <div class="relative mt-6 flex items-center justify-center gap-2 sm:mt-7 sm:gap-4">
               <svg class="h-6 w-14 shrink-0 sm:h-7 sm:w-32" viewBox="0 0 130 28" aria-hidden="true">
                 <path d="M126,14 C92,10 66,3 22,10 C12,12 6,16 4,20" fill="none" stroke="#7f0f11" stroke-width="2.4" stroke-linecap="round" />
@@ -330,7 +335,7 @@ import kalashBottomImg from '../assets/patrika/kalash-bottom.png';
               </svg>
 
               <h4 class="font-deva-display shrink-0 text-[clamp(1.65rem,4vw,2.65rem)] leading-[1.2] text-[#800c0f] [text-shadow:0_1px_0_rgba(255,244,185,0.85)]">
-                का शुभ विवाह
+                शुभ विवाह
               </h4>
 
               <svg class="h-6 w-14 shrink-0 -scale-x-100 sm:h-7 sm:w-32" viewBox="0 0 130 28" aria-hidden="true">
@@ -412,16 +417,24 @@ import kalashBottomImg from '../assets/patrika/kalash-bottom.png';
       </div>
     </div>
 
-    <!-- Print / Save Helper Button (outside card, hidden when printing) -->
-    <div class="no-print mt-5 flex justify-center">
+    <!-- Clean Download Buttons (outside card, hidden when printing) -->
+    <div class="no-print mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
       <button
         type="button"
-        id="btn-print-patrika"
-        class="cursor-pointer rounded-full border border-[#d4a351] bg-white px-6 py-2.5 text-sm font-semibold text-[#6b1d2f] shadow-sm transition hover:bg-[#fbf5e9]"
+        id="btn-download-pdf"
+        class="cursor-pointer rounded-full bg-[#6b1d2f] px-6 py-2.5 text-sm font-semibold text-[#fbf7f0] shadow-md transition hover:bg-[#521423] disabled:cursor-wait disabled:opacity-70"
       >
-        🖨 Print / Save Mangal Patrika
+        📄 Download Clean PDF
+      </button>
+      <button
+        type="button"
+        id="btn-download-png"
+        class="cursor-pointer rounded-full border border-[#b88635] bg-white px-6 py-2.5 text-sm font-semibold text-[#6b1d2f] shadow-sm transition hover:bg-[#fbf5e9] disabled:cursor-wait disabled:opacity-70"
+      >
+        ⬇ Download Image (PNG)
       </button>
     </div>
+    <p id="download-status" class="no-print mt-2 hidden text-center text-xs font-medium text-[#7a4b52]"></p>
   </div>
 </section>
 
@@ -521,8 +534,19 @@ import kalashBottomImg from '../assets/patrika/kalash-bottom.png';
   .side-rosette-l { left: -4px; }
   .side-rosette-r { right: -4px; transform: scaleX(-1); }
 
-  /* Clean printing: print only the Mangal Patrika card */
+  /* Clean single-page fallback when pressing Ctrl+P */
+  @page {
+    margin: 0;
+  }
   @media print {
+    :global(html),
+    :global(body) {
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #f4cd56 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
     :global(body *) {
       visibility: hidden !important;
     }
@@ -531,11 +555,15 @@ import kalashBottomImg from '../assets/patrika/kalash-bottom.png';
       visibility: visible !important;
     }
     .patrika-shell {
-      position: fixed;
-      inset: 0;
-      margin: auto;
-      max-width: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      border-radius: 0 !important;
       box-shadow: none !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
@@ -546,7 +574,86 @@ import kalashBottomImg from '../assets/patrika/kalash-bottom.png';
 </style>
 
 <script>
-  document.getElementById('btn-print-patrika')?.addEventListener('click', () => {
-    window.print();
+  import { toPng } from 'html-to-image';
+  import { jsPDF } from 'jspdf';
+
+  const cardEl = document.getElementById('mangal-patrika-card') as HTMLElement | null;
+  const pdfBtn = document.getElementById('btn-download-pdf') as HTMLButtonElement | null;
+  const pngBtn = document.getElementById('btn-download-png') as HTMLButtonElement | null;
+  const statusEl = document.getElementById('download-status') as HTMLElement | null;
+
+  function setStatus(msg: string, isError = false) {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.classList.remove('hidden', 'text-red-700', 'text-[#7a4b52]');
+    statusEl.classList.add(isError ? 'text-red-700' : 'text-[#7a4b52]');
+  }
+
+  function setBusy(busy: boolean) {
+    if (pdfBtn) pdfBtn.disabled = busy;
+    if (pngBtn) pngBtn.disabled = busy;
+  }
+
+  async function renderCardDataUrl(): Promise<{ dataUrl: string; width: number; height: number }> {
+    if (!cardEl) throw new Error('Invitation card element not found.');
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+    const rect = cardEl.getBoundingClientRect();
+    const width = Math.ceil(rect.width);
+    const height = Math.ceil(rect.height);
+
+    const dataUrl = await toPng(cardEl, {
+      cacheBust: true,
+      pixelRatio: 2.5,
+      width,
+      height,
+      style: {
+        borderRadius: '0px',
+        boxShadow: 'none',
+        margin: '0px',
+      },
+    });
+    return { dataUrl, width, height };
+  }
+
+  pngBtn?.addEventListener('click', async () => {
+    try {
+      setBusy(true);
+      setStatus('Preparing high-resolution image...');
+      const { dataUrl } = await renderCardDataUrl();
+      const link = document.createElement('a');
+      link.download = 'Garima-Abhilash-Mangal-Patrika.png';
+      link.href = dataUrl;
+      link.click();
+      setStatus('Image downloaded!');
+    } catch (err) {
+      console.error(err);
+      setStatus('Could not generate image. Please try again.', true);
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  pdfBtn?.addEventListener('click', async () => {
+    try {
+      setBusy(true);
+      setStatus('Preparing clean single-page PDF...');
+      const { dataUrl, width, height } = await renderCardDataUrl();
+      const pdf = new jsPDF({
+        orientation: height >= width ? 'portrait' : 'landscape',
+        unit: 'px',
+        format: [width, height],
+        hotfixes: ['px_scaling'],
+      });
+      pdf.addImage(dataUrl, 'PNG', 0, 0, width, height, undefined, 'FAST');
+      pdf.save('Garima-Abhilash-Mangal-Patrika.pdf');
+      setStatus('PDF downloaded!');
+    } catch (err) {
+      console.error(err);
+      setStatus('Could not generate PDF. Please try again.', true);
+    } finally {
+      setBusy(false);
+    }
   });
 </script>
