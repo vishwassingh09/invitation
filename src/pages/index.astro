@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import MangalPatrika from '../components/MangalPatrika.astro';
 
 // ==========================================
 // ✏️ EDIT WEDDING DETAILS HERE
@@ -9,9 +10,10 @@ const WEDDING = {
   bride: 'Garima',
   tagline: 'With the blessings of our elders, we joyfully invite you to celebrate the wedding of',
   dateDisplay: '9th, 10th & 11th February 2027',
-  countdownISO: '2027-02-11T09:30:00+05:30', // Main wedding Muhurat
-  homeVenueName: 'Our Residence Terrace',
-  homeAddress: 'Pune, Maharashtra', // Add your home address/landmark if needed
+  hinduDateDisplay: 'Magha Shukla Panchami (Vasant Panchami) · Vikram Samvat 2083',
+  countdownISO: '2027-02-11T09:29:00+05:30', // Jaimal (Varmala) Muhurat per Mangal Patrika
+  homeVenueName: "Bride's Residence (Home)",
+  homeAddress: 'Bride side home, Pune, Maharashtra', // Add your full address/landmark if needed
   farmhouseName: '!! ShreeMan Yogi !! Farm house',
   farmhouseSubtext: 'Pune, Maharashtra',
   farmhouseWindow: '10th Feb (12:00 PM) – 11th Feb (3:00 PM)',
@@ -24,13 +26,13 @@ const day1Events = [
   {
     time: '04:00 PM – 08:30 PM',
     title: 'Mehndi Ceremony',
-    spot: 'Our Residence Terrace',
-    desc: 'Intricate bridal & family henna, folk melodies, dholak, and candid memories under the evening sky.',
+    spot: "Bride's Residence (Home)",
+    desc: 'Intricate bridal & family henna, folk melodies, dholak, and candid memories at the bride\'s home.',
   },
   {
     time: '08:30 PM onwards',
     title: 'Family Dinner & Music',
-    spot: 'Our Residence Terrace',
+    spot: "Bride's Residence (Home)",
     desc: 'Warm home-style festive dinner with close family and friends.',
   },
 ];
@@ -64,40 +66,40 @@ const day2Events = [
 
 const day3Events = [
   {
-    time: '08:30 AM – 09:30 AM',
+    time: '08:30 AM – 09:29 AM',
     title: 'Baraat Arrival & Dwar Puja',
     spot: 'Main Entrance',
     desc: 'Joyful Baraat procession followed by traditional Aarti, Tilak, and Milni.',
   },
   {
-    time: '09:30 AM – 10:00 AM',
+    time: '09:29 AM – 10:00 AM',
     title: 'Varmala (Jaimala)',
     spot: 'Main Stage',
-    desc: 'Exchange of fresh floral garlands amidst showers of petals and blessings.',
+    desc: 'Auspicious Jaimal muhurat begins at 9:29 AM (Revati Nakshatra, Sarvarthasiddhi Yoga). Exchange of fresh floral garlands amidst showers of petals and blessings.',
   },
   {
-    time: '10:00 AM – 11:30 AM',
+    time: '10:00 AM – 12:00 PM',
     title: 'Mandap Puja, Kanyadaan & Mangal Pheras',
     spot: 'Wedding Mandap',
-    desc: 'Sacred vows around the Agni—Gathbandhan, Havan, and Saptapadi.',
+    desc: 'Sacred Vedic vows around the Agni—Gathbandhan, Havan, and Saptapadi (Panigrahan Sanskar).',
   },
   {
-    time: '11:30 AM – 12:00 PM',
+    time: '12:00 PM – 12:30 PM',
     title: 'Sindoor Daan, Mangalsutra & Ashirwad',
     spot: 'Wedding Mandap',
     desc: 'Seeking blessings from elders followed by family portraits.',
   },
   {
-    time: '12:00 PM – 01:45 PM',
+    time: '12:30 PM – 02:15 PM',
     title: 'Grand Wedding Feast (Lunch)',
     spot: 'Main Dining Area',
-    desc: 'Celebrate with a traditional wedding lunch with family, friends, and colleagues.',
+    desc: 'Celebrate over a traditional wedding lunch with family, friends, and colleagues.',
   },
   {
-    time: '01:45 PM – 02:30 PM',
-    title: 'Vidaai Ceremony',
-    spot: 'Main Gate',
-    desc: 'Heartfelt farewell and warm wishes for the new journey ahead.',
+    time: '02:15 PM – 03:00 PM',
+    title: 'Vivah Purnata & Vidaai Ceremony',
+    spot: 'Wedding Mandap & Main Gate',
+    desc: 'Completion per Kashi Panchang at 2:52 PM (after 36 pal). Wedding ceremony concludes by 3:00 PM; heartfelt Vidaai completed well before sunset (5:44 PM).',
   },
 ];
 ---
@@ -125,7 +127,7 @@ const day3Events = [
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+Devanagari:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&family=Yatra+One&display=swap"
       rel="stylesheet"
     />
 
@@ -190,6 +192,9 @@ const day3Events = [
           <p class="font-serif-display text-2xl font-bold text-[#6b1d2f] sm:text-3xl">
             {WEDDING.dateDisplay}
           </p>
+          <p class="mt-1 text-xs font-medium tracking-wide text-[#7a4b52]">
+            {WEDDING.hinduDateDisplay}
+          </p>
           <p class="mt-1 text-sm font-medium text-[#8a5d22]">
             {WEDDING.farmhouseName}
           </p>
@@ -216,10 +221,16 @@ const day3Events = [
         </div>
 
         <!-- Quick Action Buttons -->
-        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <div class="mt-8 flex flex-col flex-wrap justify-center gap-3 sm:flex-row">
+          <a
+            href="#patrika"
+            class="rounded-full bg-[#6b1d2f] px-7 py-3 text-sm font-semibold text-[#fbf7f0] shadow-md transition hover:bg-[#521423]"
+          >
+            📜 View Mangal Patrika
+          </a>
           <a
             href="#schedule"
-            class="rounded-full bg-[#6b1d2f] px-7 py-3 text-sm font-semibold text-[#fbf7f0] shadow-md transition hover:bg-[#521423]"
+            class="rounded-full border border-[#b88635] bg-white px-7 py-3 text-sm font-semibold text-[#6b1d2f] transition hover:bg-[#fbf5e9]"
           >
             View Ritual Schedule
           </a>
@@ -234,6 +245,9 @@ const day3Events = [
         </div>
       </div>
     </header>
+
+    <!-- REPRODUCED MANGAL PATRIKA CARD -->
+    <MangalPatrika />
 
     <!-- SCHEDULE SECTION -->
     <section id="schedule" class="mx-auto max-w-3xl px-4 py-12 sm:py-16">
@@ -253,7 +267,7 @@ const day3Events = [
           id="btn-day1"
           class="rounded-full bg-[#6b1d2f] px-5 py-2.5 text-sm font-semibold text-[#fbf7f0] shadow transition"
         >
-          9th Feb · Mehndi (Terrace)
+          9th Feb · Mehndi (Bride's Home)
         </button>
         <button
           type="button"
@@ -313,6 +327,9 @@ const day3Events = [
 
       <!-- Day 3 Panel (11th Feb - Main Wedding) -->
       <div id="panel-day3" class="mt-8 hidden space-y-4">
+        <div class="rounded-2xl border border-[#d4a351]/50 bg-[#fbf5e9] px-5 py-3.5 text-center text-xs leading-relaxed text-[#6b1d2f] sm:text-sm">
+          <strong class="font-semibold">Panchang Highlights:</strong> Vasant Panchami · Revati Nakshatra · Meena Rashi Moon · Sarvarthasiddhi Yoga · Jaimal from <strong>9:29 AM</strong> · Vivah Purnata (Kashi Panchang): <strong>2:52 PM</strong> (after 36 pal) · Concludes by <strong>3:00 PM</strong> · Vidaai before sunset (<strong>5:44 PM</strong>)
+        </div>
         {day3Events.map((ev) => (
           <article class="rounded-2xl border border-[#d4a351]/35 bg-white p-5 shadow-sm transition hover:shadow-md sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-2">
